@@ -1,0 +1,93 @@
+/* ---- Agenda e Calendário ---- */
+.grid7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--card);
+}
+.grid7.wk {
+  grid-template-columns: 56px repeat(7, 1fr);
+  min-width: 760px;
+}
+.grid7 > * {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.dh {
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--wine);
+  color: antiquewhite;
+}
+.day, .slot {
+  padding: 6px;
+  cursor: pointer;
+}
+.day { min-height: 100px; }
+.slot { min-height: 44px; }
+.day.dim { opacity: 0.45; }
+.day.today b {
+  background: var(--wine);
+  color: var(--cream);
+  border-radius: 50%;
+  padding: 1px 7px;
+}
+.tl {
+  padding: 6px;
+  font-size: 11px;
+  text-align: right;
+  opacity: 0.6;
+}
+.chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-top: 3px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--wine);
+}
+.s-rascunho { background: #e9e2d6; }
+.s-pendente { background: #f0d9a8; }
+.s-preparacao { background: var(--rose); }
+.s-confirmado { background: #bcd9b5; }
+.s-concluido { background: #c9d6e8; }
+.s-cancelado { background: #e3b5b5; }
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.item h3 { font-size: 18px; color: var(--ink); }
+.item small { opacity: 0.7; }
+.dayh {
+  margin: 12px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 800px) {
+  .day { min-height: 64px; padding: 3px; }
+  .chip { font-size: 10px; padding: 1px 3px; }
+}

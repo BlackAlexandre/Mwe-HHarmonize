@@ -1,0 +1,60 @@
+/* ---- Repertório, Configurações e Colaboradores ---- */
+.rep-toolbar, .rep-event-meta, .rep-group-head, .rep-song, .settings-account, .settings-account > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rep-toolbar, .rep-group-head, .settings-account { justify-content: space-between; }
+.rep-event-select { min-width: min(100%, 330px); }
+.rep-event-select label, .rep-event-select select { width: 100%; }
+.rep-event-meta { flex-wrap: wrap; justify-content: flex-end; }
+.rep-search { margin: 18px 0; }
+.rep-groups { display: grid; gap: 16px; }
+.rep-group-head { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rep-group-head h2, .rep-song h3, .settings-account h2 { margin: 0; }
+.rep-group-head .note, .rep-song p { margin: 5px 0 0; }
+.rep-song-list { display: grid; }
+.rep-song {
+  padding: 14px 0;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+}
+.rep-song:last-child { border-bottom: 0; padding-bottom: 0; }
+.rep-song-order {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soft, #f4eef1);
+  color: var(--ink);
+  font-weight: 700;
+}
+.rep-song-info { min-width: 0; flex: 1; }
+.rep-song-info small, .rep-legacy { display: block; margin-top: 5px; color: var(--muted); }
+.rep-song-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.rep-approval { padding: 6px 10px; border-radius: 20px; background: var(--soft, #f4eef1); }
+.rep-approval.aprovado { color: var(--success, #246b4a); }
+.settings-form { display: grid; gap: 16px; }
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.setting-toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.setting-toggle small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
+#rep-player { max-width: min(700px, calc(100vw - 32px)); }
+#rep-player-content audio, #rep-player-content iframe { display: block; width: 100%; min-height: 60px; border: 0; }
+#rep-player-content iframe { aspect-ratio: 16 / 9; min-height: 240px; }
+.permission-group { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.permission-group .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 16px; margin-top: 8px; }
+@media (max-width: 700px) {
+  .rep-toolbar, .rep-song, .settings-account { align-items: stretch; flex-direction: column; }
+  .rep-event-meta { justify-content: flex-start; }
+  .rep-song-actions { padding-left: 48px; }
+  .settings-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,13 @@
+/* ---- Financeiro e Relatórios ---- */
+.finance-kpis { margin-bottom: 18px; }
+.finance-title { padding: 16px 19px 0; }
+.finance-title h3, .report-status h3 { margin: 0; }
+.finance-table { min-width: 820px; }
+.report-heading { margin: 22px 0 12px; font-size: 22px; }
+.report-status { margin-top: 16px; padding: 0; overflow: hidden; }
+.report-status h3 { padding: 18px 19px 8px; }
+.report-exports .card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.report-exports .btn { margin-top: auto; }
+.stat.negative::after { content: "!"; background: #8a1c2b; }
+dialog:has(form[data-form="finance"]) { width: min(620px, 92vw); }
+dialog form[data-form="finance"] .row { gap: 12px; }

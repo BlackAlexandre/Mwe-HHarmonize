@@ -1,0 +1,97 @@
+/* ---- Cartões de Clientes ---- */
+.client-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.client-grid .empty { grid-column: 1 / -1; }
+.client-card {
+  position: relative;
+  padding: 18px 18px 14px;
+  border: 1px solid #eadfd2;
+  border-left: 4px solid var(--rose);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+.client-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0e8dd;
+}
+.client-avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--wine);
+  font: 600 15px "Playfair Display", Georgia, serif;
+}
+.client-id { flex: 1; min-width: 0; }
+.client-id h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.client-id small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.client-card .badge {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #f1e3e0;
+  color: #8f6670;
+}
+.client-card .badge.s-confirmado { background: #0f8a5f; color: #fff; }
+.client-card .badge.s-cancelado, .client-card .badge.s-rascunho { background: #ece8e4; color: #6f6a66; }
+.client-info {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 6px;
+  display: grid;
+  gap: 9px;
+}
+.client-info li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: #3b3340;
+}
+.client-info li.muted { color: var(--muted); font-size: 11px; }
+.client-info svg { flex: 0 0 14px; color: var(--wine); }
+.client-info span { min-width: 0; overflow-wrap: anywhere; }
+.client-notes { margin: 4px 0 0; font-size: 12px; color: #3b3340; }
+.client-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+}
+.client-actions button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #8a7f86;
+  font-size: 15px;
+  cursor: pointer;
+}
+.client-actions button:hover {
+  background: #f5edf0;
+  color: var(--wine);
+}

@@ -1,0 +1,80 @@
+/* ---- Autenticação e Login ---- */
+.auth {
+  margin: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.auth .card {
+  width: 100%;
+  max-width: 400px;
+}
+.logo.dark {
+  color: var(--wine);
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.login {
+  display: grid;
+  grid-template-columns: minmax(300px, 38%) 1fr;
+  width: 100%;
+  min-height: 100vh;
+}
+.brand {
+  background: var(--wine);
+  color: var(--cream);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand .logo {
+  color: var(--rose);
+  font-size: 32px;
+}
+.brand blockquote {
+  font: italic 34px/1.25 "Playfair Display", serif;
+  margin: 0 0 16px;
+}
+.brand ul {
+  padding-left: 18px;
+  line-height: 2;
+}
+.pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.pane .card {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px;
+}
+.pw {
+  position: relative;
+  display: block;
+}
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--wine);
+  cursor: pointer;
+  font-size: 18px;
+}
+@media (max-width: 800px) {
+  .login { grid-template-columns: 1fr; }
+  .brand { padding: 24px; }
+  .brand blockquote { font-size: 24px; }
+}
