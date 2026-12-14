@@ -715,3 +715,6 @@ dialog form .acts {
   }
   .tabbar a.on { background: var(--rose); }
 }
+.btn.ghost { border: 1px solid var(--rose); }
+
+.link { color: var(--rose); }
