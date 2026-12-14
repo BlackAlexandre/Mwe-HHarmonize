@@ -1,368 +1,447 @@
-# MWE Harmonize
+# 🎵 MWE Harmonize
 
-Sistema web de gerenciamento de eventos, clientes e agenda do **MWE Harmonize**.
+> Sistema de gerenciamento para eventos, clientes, equipe, agenda e repertórios musicais.
 
-## Tecnologias
+O **MWE Harmonize** é uma aplicação web desenvolvida com **TypeScript, Node.js, Express e PostgreSQL**, com autenticação de usuários, gerenciamento de eventos e clientes, agenda, equipe, repertório e outros módulos do sistema.
 
-- Node.js
-- TypeScript
-- Express
-- SQLite
-- HTML, CSS e JavaScript
-- Brevo API para envio de e-mails
-- Playwright para testes de interface
+---
+
+## ✨ Funcionalidades
+
+### 🔐 Autenticação
+- Login e logout
+- Recuperação de acesso
+- Sessões de usuário
+- Controle de permissões
+- Organização/empresa isolada por usuário
+- Alteração de senha
+
+### 📅 Eventos
+- Cadastro de eventos
+- Consulta de eventos
+- Edição e exclusão
+- Cliente, local, data e horário
+- Status do evento
+- Detalhes do evento
+- Associação de integrantes da equipe
+- Associação de repertórios
+
+### 🗓️ Agenda
+- Visualização mensal
+- Visualização semanal
+- Visualização em lista
+- Busca de eventos
+- Filtros
+- Criação de eventos pela agenda
+
+### 👥 Clientes
+- Cadastro de clientes
+- Consulta
+- Edição
+- Exclusão
+- Busca e filtros
+- Associação com eventos
+
+### 🎤 Equipe
+- Cadastro de integrantes
+- Função
+- Instrumento
+- Formação
+- Disponibilidade e escalas
+- Associação com eventos
+
+### 🎶 Repertório
+- Cadastro de músicas
+- Artista/compositor
+- Instrumentação
+- Observações
+- Associação de músicas aos eventos
+- Aprovação de repertório
+- Organização por momentos
+
+### 💰 Financeiro
+- Receitas
+- Recebimentos
+- Valores a receber
+- Parcelas e vencimentos
+- Status
+- Filtros
+- Relatórios e indicadores
+
+### 📊 Relatórios
+- Indicadores de eventos
+- Status e taxas de confirmação
+- Informações financeiras
+- Exportação de dados
+
+---
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Uso |
+|---|---|
+| **Node.js** | Ambiente de execução |
+| **TypeScript** | Backend e tipagem |
+| **Express** | API e servidor web |
+| **PostgreSQL** | Banco de dados principal |
+| **pg** | Conexão com PostgreSQL |
+| **HTML/CSS/JavaScript** | Interface web |
+| **tsx** | Execução do TypeScript |
+| **Node Test Runner** | Testes automatizados |
+
+---
+
+# 🚀 Como executar
 
 ## 1. Pré-requisitos
 
-Instale:
+Antes de começar, instale:
 
-- **Node.js 24.x ou superior**
-- **npm**
+- **Node.js 20+**
+- **PostgreSQL 15+**
+- **Git**
 
-Verifique:
+Verifique as instalações:
 
 ```powershell
 node -v
 npm -v
+psql --version
+git --version
 ```
+
+---
 
 ## 2. Baixar o projeto
 
+No terminal:
+
 ```powershell
-git clone https://github.com/BlackAlexandre/Mwe-HHarmonize.git
-cd Mwe-HHarmonize
-git checkout online-wesley
+git clone https://github.com/BlackAlexandre/mweharmonize.git
 ```
 
-## 3. Instalar dependências
+Entre na pasta:
+
+```powershell
+cd mweharmonize
+```
+
+---
+
+## 3. Instalar as dependências
+
+Execute:
 
 ```powershell
 npm install
 ```
 
-## 4. Configurar o `.env`
+---
 
-Crie um arquivo `.env` na raiz do projeto. Use o `.env.example` como referência.
+## 4. Configurar o banco PostgreSQL
+
+Crie um banco de dados PostgreSQL para o projeto.
 
 Exemplo:
 
-```env
-PORT=3000
-DB_FILE=harmonize.db
-APP_URL=http://localhost:3000
-
-ADMIN_EMAIL=seu-email@exemplo.com
-ADMIN_PASSWORD=coloque-uma-senha-forte-aqui
-ADMIN_NAME=Administrador
-
-NODE_ENV=development
-
-BREVO_API_KEY=sua-chave-do-brevo
-EMAIL_FROM="MWE Harmonize <seu-email@exemplo.com>"
-```
-
-**Importante:** nunca publique o `.env` no GitHub. O projeto já possui o `.env` no `.gitignore`.
-
-Não coloque senhas, chaves da Brevo ou outras credenciais diretamente no código.
-
-## 5. Banco de dados
-
-O sistema utiliza **SQLite**.
-
-Por padrão, o banco é criado automaticamente como:
-
 ```text
-harmonize.db
+Nome do banco: mwe_harmonize
+Usuário: postgres
+Porta: 5432
 ```
 
-O banco é local à máquina/servidor que executa a aplicação. O arquivo não deve ser enviado ao GitHub.
+Depois, crie o arquivo `.env` a partir do modelo:
 
-## 6. Executar o projeto
+```powershell
+Copy-Item .env.example .env
+```
 
-Depois de instalar as dependências e configurar o `.env`:
+Abra o `.env`:
+
+```powershell
+notepad .env
+```
+
+Configure pelo menos a conexão com o PostgreSQL:
+
+```env
+DATABASE_URL=postgresql://postgres:SUA_SENHA@localhost:5432/mwe_harmonize
+```
+
+Também configure as variáveis administrativas e de e-mail presentes no `.env.example` conforme necessário.
+
+> ⚠️ **Nunca envie o arquivo `.env` para o GitHub.**
+>
+> O `.env` já está protegido pelo `.gitignore`.
+
+---
+
+## 5. Preparar o banco
+
+Se o projeto estiver sendo configurado em um banco PostgreSQL novo, execute:
+
+```powershell
+npm run migrate:postgres -- ./harmonize.db
+```
+
+Esse comando realiza a migração dos dados do banco SQLite existente para o PostgreSQL.
+
+Se você estiver iniciando o sistema sem dados antigos, siga a estrutura de banco prevista pelo projeto e pelo arquivo `database.ts`.
+
+---
+
+# ▶️ Executar o sistema
+
+Com o PostgreSQL funcionando e o `.env` configurado:
 
 ```powershell
 npm run dev
 ```
 
-Acesse:
+O servidor será iniciado localmente.
+
+Abra no navegador:
 
 ```text
 http://localhost:3000
 ```
 
-Para parar o servidor:
+### Para parar o servidor
+
+No terminal:
 
 ```text
 Ctrl + C
 ```
 
-## 7. Login inicial
+---
 
-O usuário administrador inicial é criado a partir de:
+# 🧪 Testes
 
-```env
-ADMIN_EMAIL=
-ADMIN_PASSWORD=
-ADMIN_NAME=
-```
-
-Use os valores configurados no `.env` para entrar no sistema.
-
-**Não compartilhe essas credenciais.**
-
-## 8. Recuperação de senha e envio de e-mails
-
-O sistema utiliza a **API da Brevo**.
-
-Configure:
-
-```env
-BREVO_API_KEY=sua-chave
-EMAIL_FROM="MWE Harmonize <email-verificado@exemplo.com>"
-APP_URL=http://localhost:3000
-```
-
-Em produção, utilize a URL HTTPS do sistema.
-
-O endereço utilizado em `EMAIL_FROM` precisa estar autorizado/verificado na Brevo.
-
-## 9. Funcionalidades principais
-
-### Eventos
-
-- Cadastro de eventos
-- Consulta de eventos
-- Edição de eventos
-- Exclusão de eventos
-- Dados gerais
-- Cliente
-- Local
-- Data e horário
-- Status
-- Detalhes do evento
-- Busca e filtros
-- Duplicidade de eventos
-
-### Agenda
-
-- Visualização mensal
-- Visualização semanal
-- Visualização em lista
-- Busca e filtros
-- Identificação de conflitos
-- Criação de eventos pela agenda
-- Visualização de detalhes
-
-### Clientes
-
-- Cadastro
-- Consulta
-- Edição
-- Exclusão
-- Busca
-- Validações
-
-### Acesso
-
-- Login
-- Autenticação
-- Manter conectado
-- Logout
-- Recuperação de acesso
-- Alteração de senha
-
-### Conta
-
-- Alteração de nome
-- Alteração de e-mail
-- Alteração de senha
-
-### Outros módulos
-
-O projeto também possui módulos integrados de:
-
-- Equipe
-- Repertório
-- Financeiro
-- Relatórios
-- Acessibilidade
-- Configurações
-
-## 10. Executar os testes
+Para executar os testes:
 
 ```powershell
 npm test
 ```
 
-Para executar o build:
+Para verificar a compilação TypeScript e a sintaxe do JavaScript:
 
 ```powershell
 npm run build
 ```
 
-## 11. Estrutura principal
+Para verificar problemas de formatação:
+
+```powershell
+npm run format
+```
+
+> Alguns testes específicos de PostgreSQL podem exigir uma variável `TEST_DATABASE_URL` configurada para um banco de testes.
+
+---
+
+# 📁 Estrutura principal
 
 ```text
-Mwe-HHarmonize/
+mweharmonize/
 │
 ├── public/
 │   ├── app.js
 │   ├── index.html
 │   ├── style.css
-│   ├── logo.jpg
 │   └── icons/
+│
+├── scripts/
+│   └── migrate-sqlite-to-postgres.ts
 │
 ├── tests/
 │   ├── api.test.ts
 │   ├── email-config.test.ts
-│   ├── mock-brevo.ts
+│   ├── migration.test.ts
 │   ├── persistence.test.ts
+│   ├── postgres-test.ts
 │   └── ui.test.ts
 │
-├── docs/
-│   └── EXECUCAO-E-DEPLOY.md
-│
+├── database.ts
 ├── email-service.ts
 ├── server.ts
 ├── package.json
-├── package-lock.json
 ├── tsconfig.json
 ├── .env.example
-└── .gitignore
+└── README.md
 ```
 
-## 12. Desenvolvimento
+---
+
+# 🔒 Segurança
+
+O projeto utiliza variáveis de ambiente para informações sensíveis.
+
+**Nunca coloque no código ou publique:**
+
+- Senhas
+- Chaves de API
+- Tokens
+- Credenciais do PostgreSQL
+- Dados reais de usuários
+- Arquivo `.env`
+
+Antes de fazer um commit:
+
+```powershell
+git status
+```
+
+Confira se nenhum arquivo sensível está sendo enviado.
+
+---
+
+# 🔄 Fluxo de desenvolvimento
+
+Depois de fazer alterações:
+
+```powershell
+git status
+```
+
+Adicionar os arquivos:
+
+```powershell
+git add .
+```
+
+Criar o commit:
+
+```powershell
+git commit -m "feat: descricao da alteracao"
+```
+
+Enviar para o GitHub:
+
+```powershell
+git push
+```
+
+---
+
+# 🧹 Comandos úteis
+
+### Iniciar o sistema
 
 ```powershell
 npm run dev
 ```
 
-Depois acesse:
-
-```text
-http://localhost:3000
-```
-
-## 13. Deploy
-
-O projeto pode ser executado em serviços de hospedagem como o Render.
-
-Configure as variáveis de ambiente diretamente no serviço:
-
-```text
-PORT
-DB_FILE
-APP_URL
-ADMIN_EMAIL
-ADMIN_PASSWORD
-ADMIN_NAME
-NODE_ENV
-BREVO_API_KEY
-EMAIL_FROM
-```
-
-Não envie o `.env` para o GitHub.
-
-### Atenção ao SQLite
-
-O SQLite é um arquivo local. Em hospedagem, é necessário utilizar armazenamento persistente para garantir que os dados não sejam perdidos quando a aplicação for reiniciada ou recriada.
-
-## 14. Segurança
-
-O projeto utiliza, entre outras medidas:
-
-- Senhas armazenadas com hash
-- Tokens de recuperação armazenados com hash
-- Tokens com expiração
-- Tokens de recuperação de uso único
-- Respostas de recuperação que evitam exposição de existência de contas
-- Proteção de rotas privadas
-- Variáveis sensíveis no `.env`
-- `.env` ignorado pelo Git
-- API de e-mail via HTTPS
-- Validação de dados
-- Proteção contra envio de credenciais para o repositório
-
-**Nunca publique:**
-
-```text
-.env
-BREVO_API_KEY
-ADMIN_PASSWORD
-banco de dados
-tokens de recuperação
-outras credenciais
-```
-
-## 15. Problemas comuns
-
-### `npm` não é reconhecido
-
-Verifique:
+### Instalar dependências
 
 ```powershell
-node -v
-npm -v
-```
-
-Se não funcionarem, reinstale o Node.js e reinicie o PowerShell.
-
-### Porta 3000 ocupada
-
-Se aparecer:
-
-```text
-EADDRINUSE: address already in use :::3000
-```
-
-significa que outro processo está usando a porta.
-
-Você pode alterar a porta no `.env`:
-
-```env
-PORT=3001
-```
-
-E acessar:
-
-```text
-http://localhost:3001
-```
-
-### E-mail não é enviado
-
-Confira:
-
-```env
-BREVO_API_KEY=
-EMAIL_FROM=
-APP_URL=
-```
-
-Também confirme se o endereço configurado em `EMAIL_FROM` está verificado na Brevo.
-
-## 16. Fluxo rápido
-
-```powershell
-git clone https://github.com/BlackAlexandre/Mwe-HHarmonize.git
-cd Mwe-HHarmonize
-git checkout online-wesley
 npm install
 ```
 
-Crie e configure o `.env` e execute:
+### Testar
 
 ```powershell
-npm run dev
+npm test
 ```
 
-Acesse:
+### Verificar build
+
+```powershell
+npm run build
+```
+
+### Formatar código
+
+```powershell
+npm run format
+```
+
+### Verificar Git
+
+```powershell
+git status
+```
+
+### Ver histórico
+
+```powershell
+git log --oneline
+```
+
+---
+
+# 🗄️ PostgreSQL
+
+O MWE Harmonize utiliza **PostgreSQL como banco de dados principal**.
+
+A aplicação utiliza a variável:
+
+```env
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/banco
+```
+
+O banco deve estar ativo antes de iniciar o servidor.
+
+Para verificar se o PostgreSQL está acessível, você pode usar:
+
+```powershell
+psql -U postgres -h localhost
+```
+
+---
+
+# 📧 Recuperação de acesso
+
+O sistema possui integração de e-mail para recursos como recuperação de acesso e convites.
+
+As configurações devem ser informadas no `.env`.
+
+Consulte o arquivo:
 
 ```text
-http://localhost:3000
+.env.example
 ```
 
-## Licença
+para saber quais variáveis estão disponíveis.
 
-Projeto desenvolvido para o MWE Harmonize.
+---
+
+# 📚 Documentação adicional
+
+Informações mais detalhadas sobre execução, banco de dados e migração estão disponíveis em:
+
+```text
+docs/EXECUCAO-E-DEPLOY.md
+```
+
+---
+
+# 👨‍💻 Desenvolvimento
+
+Este projeto foi estruturado para desenvolvimento local utilizando:
+
+```text
+Node.js
+    ↓
+Express + TypeScript
+    ↓
+PostgreSQL
+    ↓
+Interface Web
+```
+
+O desenvolvimento pode ser realizado completamente pelo **terminal + navegador local**, sem necessidade de serviços de hospedagem para executar o projeto localmente.
+
+---
+
+## 📌 Repositório
+
+**GitHub:**
+
+https://github.com/BlackAlexandre/mweharmonize
+
+---
+
+## 📄 Licença
+
+Este projeto possui licença conforme definido pelos responsáveis pelo repositório.
